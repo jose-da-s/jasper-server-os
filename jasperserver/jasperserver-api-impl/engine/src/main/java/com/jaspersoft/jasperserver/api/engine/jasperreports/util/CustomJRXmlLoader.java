@@ -72,13 +72,15 @@ public class CustomJRXmlLoader {
     /** Load a JRXML report design, auto-detecting legacy vs. modern format. */
     public static JasperDesign load(InputStream is) throws JRException {
         byte[] data = readAll(is);
-        if (detectLegacyJRXML(data)) {
-            log.debug("Detected legacy JRXML; converting v6 -> v7");
-            try {
+        try {
+	        if (detectLegacyJRXML(data)) {
+	            log.debug("Detected legacy JRXML; converting v6 -> v7");
                 data = JrxmlV6ToV7Converter.convert(data);
-            } catch (Exception e) {
-                throw new JRException("Failed to convert legacy JRXML v6 to v7", e);
-            }
+	        } else {
+	        	data = JrxmlV6ToV7Converter.fixJrxml7SingleLowercasePrefixAttributes(data);
+	        }
+        } catch (Exception e) {
+            throw new JRException("Failed to convert legacy JRXML v6 to v7", e);
         }
         return JRXmlLoader.load(new ByteArrayInputStream(data));
     }

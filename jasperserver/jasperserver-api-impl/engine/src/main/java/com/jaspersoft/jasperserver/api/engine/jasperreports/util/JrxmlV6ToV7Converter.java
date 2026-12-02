@@ -405,6 +405,29 @@ public final class JrxmlV6ToV7Converter {
     }
 
     /**
+     * Fix v7 bytes to compensate a bug in the studio (or the library?) where
+     * e.g. {@code xValueExpression} is serialized as {@code xValueExpression},
+     * while Jackson expects {@code xvalueExpression} (lower-case v) 
+     *
+     * @param legacyData raw v6 JRXML content (UTF-8)
+     * @return converted v7 JRXML bytes
+     */
+    public static byte[] fixJrxml7SingleLowercasePrefixAttributes(byte[] legacyData)
+            throws ParserConfigurationException, SAXException, IOException, TransformerException {
+        Document doc = parseSecure(legacyData);
+
+        Element root = doc.getDocumentElement();
+        if (root == null || !"jasperReport".equals(root.getLocalName())) {
+            log.warn("Root element is not <jasperReport>; returning data unchanged");
+            return legacyData;
+        }
+
+        renameSingleLowercasePrefixAttributes(doc.getDocumentElement());
+
+        return serialize(doc);
+    }
+
+    /**
      * Convert legacy JRTX v6 bytes into v7-compatible bytes.
      *
      * @param legacyData raw v6 JRTX content (UTF-8)

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 6.20.6  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="bar3Dchart6" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ea6a8ec0-a9c2-4e49-9db3-457c8fc9e9aa">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="sugarcrm-jdbc"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<subDataset name="nb_accounts" uuid="95be4742-8117-401c-ad2c-f6fa85eb819f">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="sugarcrm-jdbc"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT
+    account_type,
+    industry,
+    COUNT(*) AS nb_accounts
+FROM accounts
+GROUP BY account_type, industry]]>
+		</queryString>
+		<field name="account_type" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="account_type"/>
+			<property name="com.jaspersoft.studio.field.label" value="account_type"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="accounts"/>
+		</field>
+		<field name="industry" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="industry"/>
+			<property name="com.jaspersoft.studio.field.label" value="industry"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="accounts"/>
+		</field>
+		<field name="nb_accounts" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="nb_accounts"/>
+			<property name="com.jaspersoft.studio.field.label" value="nb_accounts"/>
+		</field>
+	</subDataset>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<summary>
+		<band height="400" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<bar3DChart>
+				<chart evaluationTime="Report" renderType="draw" theme="default">
+					<reportElement x="0" y="0" width="555" height="400" uuid="76288f39-5d63-4a7e-9920-80ac36337e20">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<categoryDataset>
+					<dataset>
+						<datasetRun subDataset="nb_accounts" uuid="64181b1a-7498-4a16-97d7-a8ab3c128cda">
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+					</dataset>
+					<categorySeries>
+						<seriesExpression><![CDATA[$F{account_type}]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{industry}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{nb_accounts}]]></valueExpression>
+						<labelExpression><![CDATA[$F{industry}]]></labelExpression>
+					</categorySeries>
+				</categoryDataset>
+				<bar3DPlot xOffset="10.0" yOffset="10.0">
+					<plot backcolor="#D1D1D1" orientation="Horizontal">
+						<seriesColor seriesOrder="0" color="#1C19DD"/>
+						<seriesColor seriesOrder="1" color="#8C7A0E"/>
+						<seriesColor seriesOrder="2" color="#163E53"/>
+						<seriesColor seriesOrder="3" color="#6D47DC"/>
+					</plot>
+					<itemLabel/>
+					<categoryAxisLabelExpression><![CDATA["Industry"]]></categoryAxisLabelExpression>
+					<categoryAxisFormat>
+						<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000">
+							<labelFont>
+								<font fontName="SansSerif"/>
+							</labelFont>
+						</axisFormat>
+					</categoryAxisFormat>
+					<valueAxisLabelExpression><![CDATA["# Accounts"]]></valueAxisLabelExpression>
+					<valueAxisFormat>
+						<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000">
+							<labelFont>
+								<font fontName="SansSerif"/>
+							</labelFont>
+						</axisFormat>
+					</valueAxisFormat>
+				</bar3DPlot>
+			</bar3DChart>
+		</band>
+	</summary>
+</jasperReport>

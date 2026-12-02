@@ -1,0 +1,58 @@
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0  -->
+<jasperReport name="bar3Dchart6" language="java" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ea6a8ec0-a9c2-4e49-9db3-457c8fc9e9aa">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="sugarcrm-jdbc"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<dataset name="nb_accounts" uuid="95be4742-8117-401c-ad2c-f6fa85eb819f">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="sugarcrm-jdbc"/>
+		<query language="SQL"><![CDATA[SELECT
+    account_type,
+    industry,
+    COUNT(*) AS nb_accounts
+FROM accounts
+GROUP BY account_type, industry]]></query>
+		<field name="account_type" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="account_type"/>
+			<property name="com.jaspersoft.studio.field.label" value="account_type"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="accounts"/>
+		</field>
+		<field name="industry" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="industry"/>
+			<property name="com.jaspersoft.studio.field.label" value="industry"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="accounts"/>
+		</field>
+		<field name="nb_accounts" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="nb_accounts"/>
+			<property name="com.jaspersoft.studio.field.label" value="nb_accounts"/>
+		</field>
+	</dataset>
+	<query language="sql"><![CDATA[]]></query>
+	<summary height="400" splitType="Stretch">
+		<element kind="chart" chartType="bar3D" uuid="76288f39-5d63-4a7e-9920-80ac36337e20" x="0" y="0" width="555" height="400" evaluationTime="Report" renderType="draw" theme="default">
+			<dataset kind="category">
+				<datasetRun uuid="64181b1a-7498-4a16-97d7-a8ab3c128cda" subDataset="nb_accounts">
+					<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				</datasetRun>
+				<series>
+					<seriesExpression><![CDATA[$F{account_type}]]></seriesExpression>
+					<categoryExpression><![CDATA[$F{industry}]]></categoryExpression>
+					<valueExpression><![CDATA[$F{nb_accounts}]]></valueExpression>
+					<labelExpression><![CDATA[$F{industry}]]></labelExpression>
+				</series>
+			</dataset>
+			<plot backcolor="#D1D1D1" orientation="Horizontal" xoffset="10.0" yoffset="10.0" categoryAxisLineColor="#000000" categoryAxisLabelColor="#000000" categoryAxisTickLabelColor="#000000" valueAxisLineColor="#000000" valueAxisLabelColor="#000000" valueAxisTickLabelColor="#000000">
+				<categoryAxisLabelExpression><![CDATA["Industry"]]></categoryAxisLabelExpression>
+				<categoryAxisLabelFont fontName="SansSerif"/>
+				<valueAxisLabelExpression><![CDATA["# Accounts"]]></valueAxisLabelExpression>
+				<valueAxisLabelFont fontName="SansSerif"/>
+				<itemLabel/>
+				<seriesColor order="0" color="#1C19DD"/>
+				<seriesColor order="1" color="#8C7A0E"/>
+				<seriesColor order="2" color="#163E53"/>
+				<seriesColor order="3" color="#6D47DC"/>
+			</plot>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</summary>
+</jasperReport>

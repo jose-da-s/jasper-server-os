@@ -56,7 +56,7 @@ import static org.testng.AssertJUnit.*;
  * @author Lucian Chirita (lucianc@users.sourceforge.net)
  * @version $Id$
  */
-public class EngineServiceTestsTestNG extends BaseServiceSetupTestNG  {
+public class EngineServiceTestsTestNG extends BaseServiceSetupTestNG {
 	private ExecutionContext m_context;
     protected static Log m_logger = LogFactory.getLog(EngineServiceTestsTestNG.class);
 
@@ -95,6 +95,14 @@ public class EngineServiceTestsTestNG extends BaseServiceSetupTestNG  {
         createV7ChartReport();
         createV6ChartReportTemplate();
         createV6ChartReport();
+        createV7ScatterChartReportTemplate();
+        createV7ScatterChartReport();
+        createV6ScatterChartReportTemplate();
+        createV6ScatterChartReport();
+        createV7Bar3DChartReportTemplate();
+        createV7Bar3DChartReport();
+        createV6Bar3DChartReportTemplate();
+        createV6Bar3DChartReport();
         createV7SpiderChartReportTemplate();
         createV7SpiderChartReport();
         createV6SpiderChartReportTemplate();
@@ -136,6 +144,14 @@ public class EngineServiceTestsTestNG extends BaseServiceSetupTestNG  {
         deleteV6SpiderChartReportTemplate();
         deleteV7SpiderChartReport();
         deleteV7SpiderChartReportTemplate();
+        deleteV6Bar3DChartReport();
+        deleteV6Bar3DChartReportTemplate();
+        deleteV7Bar3DChartReport();
+        deleteV7Bar3DChartReportTemplate();
+        deleteV6ScatterChartReport();
+        deleteV6ScatterChartReportTemplate();
+        deleteV7ScatterChartReport();
+        deleteV7ScatterChartReportTemplate();
         deleteV6ChartReport();
         deleteV6ChartReportTemplate();
         deleteV7ChartReport();
@@ -379,6 +395,58 @@ public class EngineServiceTestsTestNG extends BaseServiceSetupTestNG  {
         m_logger.info("EngineServiceTestsTestNG => doExecuteV6ChartTest() called");
         setAuthenticatedUser(BaseServiceSetupTestNG.USER_JASPERADMIN);
 		ReportUnitResult result = (ReportUnitResult) getEngineService().execute(m_context, new ReportUnitRequest("/reports/samples/chart6", new HashMap()));
+		assertNotNull(result);
+		JasperPrint jasperPrint = result.getJasperPrint();
+		assertNotNull(jasperPrint);
+		List pages = jasperPrint.getPages();
+		assertNotNull(pages);
+		assertTrue(pages.size() > 0);
+	}
+
+    @Test()
+	public void doExecuteV7ScatterChartTest() throws Exception	{
+        m_logger.info("EngineServiceTestsTestNG => doExecuteV6ScatterChartTest() called");
+        setAuthenticatedUser(BaseServiceSetupTestNG.USER_JASPERADMIN);
+		ReportUnitResult result = (ReportUnitResult) getEngineService().execute(m_context, new ReportUnitRequest("/reports/samples/scatterchart7", new HashMap()));
+		assertNotNull(result);
+		JasperPrint jasperPrint = result.getJasperPrint();
+		assertNotNull(jasperPrint);
+		List pages = jasperPrint.getPages();
+		assertNotNull(pages);
+		assertTrue(pages.size() > 0);
+	}
+
+    @Test()
+	public void doExecuteV6ScatterChartTest() throws Exception	{
+        m_logger.info("EngineServiceTestsTestNG => doExecuteV6ScatterChartTest() called");
+        setAuthenticatedUser(BaseServiceSetupTestNG.USER_JASPERADMIN);
+		ReportUnitResult result = (ReportUnitResult) getEngineService().execute(m_context, new ReportUnitRequest("/reports/samples/scatterchart6", new HashMap()));
+		assertNotNull(result);
+		JasperPrint jasperPrint = result.getJasperPrint();
+		assertNotNull(jasperPrint);
+		List pages = jasperPrint.getPages();
+		assertNotNull(pages);
+		assertTrue(pages.size() > 0);
+	}
+
+    @Test()
+	public void doExecuteV7Bar3DChartTest() throws Exception	{
+        m_logger.info("EngineServiceTestsTestNG => doExecuteV7Bar3DChartTest() called");
+        setAuthenticatedUser(BaseServiceSetupTestNG.USER_JASPERADMIN);
+		ReportUnitResult result = (ReportUnitResult) getEngineService().execute(m_context, new ReportUnitRequest("/reports/samples/bar3dchart7", new HashMap()));
+		assertNotNull(result);
+		JasperPrint jasperPrint = result.getJasperPrint();
+		assertNotNull(jasperPrint);
+		List pages = jasperPrint.getPages();
+		assertNotNull(pages);
+		assertTrue(pages.size() > 0);
+	}
+
+    @Test()
+	public void doExecuteV6Bar3DChartTest() throws Exception	{
+        m_logger.info("EngineServiceTestsTestNG => doExecuteV6Bar3DChartTest() called");
+        setAuthenticatedUser(BaseServiceSetupTestNG.USER_JASPERADMIN);
+		ReportUnitResult result = (ReportUnitResult) getEngineService().execute(m_context, new ReportUnitRequest("/reports/samples/bar3dchart6", new HashMap()));
 		assertNotNull(result);
 		JasperPrint jasperPrint = result.getJasperPrint();
 		assertNotNull(jasperPrint);
@@ -973,6 +1041,170 @@ public class EngineServiceTestsTestNG extends BaseServiceSetupTestNG  {
     private void deleteV6ChartReport() {
         m_logger.info("EngineServiceTestsTestNG => deleteV6ChartReport() is deleting /reports/samples/chart6");
         deleteResource("/reports/samples/chart6");
+    }
+
+    private void createV7ScatterChartReportTemplate() {
+        m_logger.info("EngineServiceTestsTestNG => createV7ScatterChartReportTemplate() is creating /reports/samples/scatterchart7ReportTemplate");
+
+        FileResource reportRes = (FileResource) getUnsecureRepositoryService().newResource(null, FileResource.class);
+        reportRes.setFileType(FileResource.TYPE_JRXML);
+        reportRes.setName("scatterchart7ReportTemplate");
+        reportRes.setLabel("Jasper 7 Scatter Chart Report");
+        reportRes.setDescription("Jasper 7 report with a scatterchart");
+        reportRes.setParentFolder("/reports/samples");
+
+        InputStream jrxml = getClass().getResourceAsStream("/reports/jasper67-new/scatterchart7.jrxml");
+        reportRes.readData(jrxml);
+
+        getUnsecureRepositoryService().saveResource(null, reportRes);
+    }
+
+    private void deleteV7ScatterChartReportTemplate() {
+        m_logger.info("EngineServiceTestsTestNG => deleteV7ScatterChartReportTemplate() is deleting /reports/samples/scatterchart7ReportTemplate");
+        deleteResource("/reports/samples/scatterchart7ReportTemplate");
+    }
+
+    private void createV7ScatterChartReport() {
+        m_logger.info("EngineServiceTestsTestNG => createV7ScatterChartReport() is creating /reports/samples/scatterchart7");
+
+        ReportUnit unit = (ReportUnit) getUnsecureRepositoryService().newResource(null, ReportUnit.class);
+        unit.setName("scatterchart7");
+        unit.setLabel("Jasper 7 Scatter Chart Report");
+        unit.setDescription("Jasper 7 report with a scatterchart");
+        unit.setParentFolder("/reports/samples");
+
+		unit.setDataSourceReference("/datasources/JServerJdbcDS");
+        unit.setMainReportReference("/reports/samples/scatterchart7ReportTemplate");
+
+        getUnsecureRepositoryService().saveResource(null, unit);
+    }
+
+    private void deleteV7ScatterChartReport() {
+        m_logger.info("EngineServiceTestsTestNG => deleteV7ScatterChartReport() is deleting /reports/samples/scatterchart7");
+        deleteResource("/reports/samples/scatterchart7");
+    }
+
+    private void createV6ScatterChartReportTemplate() {
+        m_logger.info("EngineServiceTestsTestNG => createV6ScatterChartReportTemplate() is creating /reports/samples/scatterchart6ReportTemplate");
+
+        FileResource reportRes = (FileResource) getUnsecureRepositoryService().newResource(null, FileResource.class);
+        reportRes.setFileType(FileResource.TYPE_JRXML);
+        reportRes.setName("scatterchart6ReportTemplate");
+        reportRes.setLabel("Jasper 6 Scatter Chart Report");
+        reportRes.setDescription("Report showing on-the-fly conversion of a Jasper 6 report with a scatterchart");
+        reportRes.setParentFolder("/reports/samples");
+
+        InputStream jrxml = getClass().getResourceAsStream("/reports/jasper67-old/scatterchart6.jrxml");
+        reportRes.readData(jrxml);
+
+        getUnsecureRepositoryService().saveResource(null, reportRes);
+    }
+
+    private void deleteV6ScatterChartReportTemplate() {
+        m_logger.info("EngineServiceTestsTestNG => deleteV6ScatterChartReportTemplate() is deleting /reports/samples/scatterchart6ReportTemplate");
+        deleteResource("/reports/samples/scatterchart6ReportTemplate");
+    }
+
+    private void createV6ScatterChartReport() {
+        m_logger.info("EngineServiceTestsTestNG => createV6ScatterChartReport() is creating /reports/samples/scatterchart6");
+
+        ReportUnit unit = (ReportUnit) getUnsecureRepositoryService().newResource(null, ReportUnit.class);
+        unit.setName("scatterchart6");
+        unit.setLabel("Jasper 6 Scatter Chart Report");
+        unit.setDescription("Report showing on-the-fly conversion of a Jasper 6 report with a scatterchart");
+        unit.setParentFolder("/reports/samples");
+
+		unit.setDataSourceReference("/datasources/JServerJdbcDS");
+        unit.setMainReportReference("/reports/samples/scatterchart6ReportTemplate");
+
+        getUnsecureRepositoryService().saveResource(null, unit);
+    }
+
+    private void deleteV6ScatterChartReport() {
+        m_logger.info("EngineServiceTestsTestNG => deleteV6ScatterChartReport() is deleting /reports/samples/scatterchart6");
+        deleteResource("/reports/samples/scatterchart6");
+    }
+
+    private void createV7Bar3DChartReportTemplate() {
+        m_logger.info("EngineServiceTestsTestNG => createV7Bar3DChartReportTemplate() is creating /reports/samples/bar3dchart7ReportTemplate");
+
+        FileResource reportRes = (FileResource) getUnsecureRepositoryService().newResource(null, FileResource.class);
+        reportRes.setFileType(FileResource.TYPE_JRXML);
+        reportRes.setName("bar3dchart7ReportTemplate");
+        reportRes.setLabel("Jasper 7 Bar3D Chart Report");
+        reportRes.setDescription("Jasper 7 report with a bar3dchart");
+        reportRes.setParentFolder("/reports/samples");
+
+        InputStream jrxml = getClass().getResourceAsStream("/reports/jasper67-new/bar3dchart7.jrxml");
+        reportRes.readData(jrxml);
+
+        getUnsecureRepositoryService().saveResource(null, reportRes);
+    }
+
+    private void deleteV7Bar3DChartReportTemplate() {
+        m_logger.info("EngineServiceTestsTestNG => deleteV7Bar3DChartReportTemplate() is deleting /reports/samples/bar3dchart7ReportTemplate");
+        deleteResource("/reports/samples/bar3dchart7ReportTemplate");
+    }
+
+    private void createV7Bar3DChartReport() {
+        m_logger.info("EngineServiceTestsTestNG => createV7Bar3DChartReport() is creating /reports/samples/bar3dchart7");
+
+        ReportUnit unit = (ReportUnit) getUnsecureRepositoryService().newResource(null, ReportUnit.class);
+        unit.setName("bar3dchart7");
+        unit.setLabel("Jasper 7 Bar3D Chart Report");
+        unit.setDescription("Jasper 7 report with a bar3dchart");
+        unit.setParentFolder("/reports/samples");
+
+		unit.setDataSourceReference("/datasources/JServerJdbcDS");
+        unit.setMainReportReference("/reports/samples/bar3dchart7ReportTemplate");
+
+        getUnsecureRepositoryService().saveResource(null, unit);
+    }
+
+    private void deleteV7Bar3DChartReport() {
+        m_logger.info("EngineServiceTestsTestNG => deleteV7Bar3DChartReport() is deleting /reports/samples/bar3dchart7");
+        deleteResource("/reports/samples/bar3dchart7");
+    }
+
+    private void createV6Bar3DChartReportTemplate() {
+        m_logger.info("EngineServiceTestsTestNG => createV6Bar3DChartReportTemplate() is creating /reports/samples/bar3dchart6ReportTemplate");
+
+        FileResource reportRes = (FileResource) getUnsecureRepositoryService().newResource(null, FileResource.class);
+        reportRes.setFileType(FileResource.TYPE_JRXML);
+        reportRes.setName("bar3dchart6ReportTemplate");
+        reportRes.setLabel("Jasper 6 Bar3D Chart Report");
+        reportRes.setDescription("Report showing on-the-fly conversion of a Jasper 6 report with a bar3dchart");
+        reportRes.setParentFolder("/reports/samples");
+
+        InputStream jrxml = getClass().getResourceAsStream("/reports/jasper67-old/bar3dchart6.jrxml");
+        reportRes.readData(jrxml);
+
+        getUnsecureRepositoryService().saveResource(null, reportRes);
+    }
+
+    private void deleteV6Bar3DChartReportTemplate() {
+        m_logger.info("EngineServiceTestsTestNG => deleteV6Bar3DChartReportTemplate() is deleting /reports/samples/bar3dchart6ReportTemplate");
+        deleteResource("/reports/samples/bar3dchart6ReportTemplate");
+    }
+
+    private void createV6Bar3DChartReport() {
+        m_logger.info("EngineServiceTestsTestNG => createV6Bar3DChartReport() is creating /reports/samples/bar3dchart6");
+
+        ReportUnit unit = (ReportUnit) getUnsecureRepositoryService().newResource(null, ReportUnit.class);
+        unit.setName("bar3dchart6");
+        unit.setLabel("Jasper 6 Bar3D Chart Report");
+        unit.setDescription("Report showing on-the-fly conversion of a Jasper 6 report with a bar3dchart");
+        unit.setParentFolder("/reports/samples");
+
+		unit.setDataSourceReference("/datasources/JServerJdbcDS");
+        unit.setMainReportReference("/reports/samples/bar3dchart6ReportTemplate");
+
+        getUnsecureRepositoryService().saveResource(null, unit);
+    }
+
+    private void deleteV6Bar3DChartReport() {
+        m_logger.info("EngineServiceTestsTestNG => deleteV6Bar3DChartReport() is deleting /reports/samples/bar3dchart6");
+        deleteResource("/reports/samples/bar3dchart6");
     }
 
     private void createV7SpiderChartReportTemplate() {

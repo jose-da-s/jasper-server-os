@@ -1,0 +1,63 @@
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0  -->
+<jasperReport name="spiderChartTest" language="java" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ea6a8ec0-a9c2-4e49-9db3-457c8fc9e9aa">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="sugarcrm-jdbc"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<dataset name="employees-revenue-industry" uuid="95be4742-8117-401c-ad2c-f6fa85eb819f">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="sugarcrm-jdbc"/>
+		<query language="SQL"><![CDATA[SELECT
+    industry AS "industry",
+    billing_address_postalcode AS "billing_address_postalcode",
+    name AS "name"
+FROM accounts]]></query>
+		<field name="industry" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="industry"/>
+			<property name="com.jaspersoft.studio.field.label" value="industry"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="accounts"/>
+		</field>
+		<field name="billing_address_postalcode" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="billing_address_postalcode"/>
+			<property name="com.jaspersoft.studio.field.label" value="billing_address_postalcode"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="accounts"/>
+		</field>
+		<field name="name" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="name"/>
+			<property name="com.jaspersoft.studio.field.label" value="name"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="accounts"/>
+		</field>
+	</dataset>
+	<query language="sql"><![CDATA[]]></query>
+	<title height="50">
+		<element kind="staticText" uuid="0e10add5-6413-411a-8c78-4010b242e378" x="0" y="0" width="555" height="50" fontSize="14.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Correlation Between Company Postal Code and Name Length]]></text>
+		</element>
+	</title>
+	<summary height="244" splitType="Stretch">
+		<element kind="chart" chartType="scatter" uuid="b828bb95-8d3f-43ee-9d1a-3e58316e84a1" x="0" y="0" width="555" height="244" evaluationTime="Report" renderType="draw" theme="default">
+			<dataset kind="xy">
+				<datasetRun uuid="b7bba915-ed27-4634-aaa2-2caa3dde9e94" subDataset="employees-revenue-industry"/>
+				<series>
+					<seriesExpression><![CDATA[$F{industry}]]></seriesExpression>
+					<labelExpression><![CDATA[$F{industry}]]></labelExpression>
+					<yvalueExpression><![CDATA[$F{name}.length()]]></yvalueExpression>
+					<xvalueExpression><![CDATA[$F{billing_address_postalcode}]]></xvalueExpression>
+				</series>
+			</dataset>
+			<plot backcolor="#C9C9C9" yaxisLineColor="#000000" xaxisLineColor="#4F33DE" xaxisTickLabelColor="#000000" xaxisLabelColor="#000000" yaxisLabelColor="#000000" yaxisTickLabelColor="#000000">
+				<domainAxisMinValueExpression><![CDATA[0]]></domainAxisMinValueExpression>
+				<rangeAxisMinValueExpression><![CDATA[0]]></rangeAxisMinValueExpression>
+				<yaxisLabelFont fontName="SansSerif"/>
+				<xaxisLabelFont fontName="SansSerif"/>
+				<xaxisLabelExpression><![CDATA["Postal Code"]]></xaxisLabelExpression>
+				<yaxisLabelExpression><![CDATA["Number of Characters in Name"]]></yaxisLabelExpression>
+				<seriesColor order="0" color="#25B66A"/>
+				<seriesColor order="1" color="#4C797E"/>
+				<seriesColor order="2" color="#A7F78C"/>
+				<seriesColor order="3" color="#8935CA"/>
+				<seriesColor order="4" color="#EBF34E"/>
+				<seriesColor order="5" color="#51CABD"/>
+			</plot>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+	</summary>
+</jasperReport>

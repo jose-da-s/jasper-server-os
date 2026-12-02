@@ -125,6 +125,28 @@ public final class JrxmlV6ToV7Converter {
 
     private static final Pattern IS_BOOLEAN_PATTERN = Pattern.compile("^is([A-Z])");
 
+    // if a camel-cased field starts with a single lowercase letter such as "xValueExpression",
+    // databind will look at the setter "setXValueExpression" and think that "XV" is an
+    // acronym and only accept to deserialize "xvalueExpression". btw jackson databind 3
+    // does "XValueExpression" instead, which fits the JavaBean spec but is still wrong for us.
+    // Many props in JRL have explicit xml names, so we can't apply this transformation
+    // universally, instead here is a list of elements/attrs where they forgot.
+    // some of them even have a JsonGetter annotation so they get serialized as xValue, but then
+    // deserialization errors because databind expects xvalue.
+    // use "[^[ \t]*(public|protected|private)? [a-zA-Z0-9_]+ set[A-Z][A-Z][a-z0-9_][a-zA-Z0-9_]+" to
+    // find setters in future versions of JRL 
+    private static final Set<String> SINGLE_LOWERCASE_PREFIX_CHILDREN = new LinkedHashSet<>(Arrays.asList(
+		    "xValueExpression", "yValueExpression", "zValueExpression",
+		    "xOffset", "yOffset",
+			"xAxisLineColor",
+			"xAxisVerticalTickLabels",
+			"xAxisTickLabelMask", "xAxisTickLabelColor", "xAxisTickLabelFont",
+			"xAxisLabelColor", "xAxisLabelFont", "xAxisLabelExpression",
+		    "yAxisLineColor",
+			"yAxisVerticalTickLabels",
+			"yAxisTickLabelMask", "yAxisTickLabelColor", "yAxisTickLabelFont",
+			"yAxisLabelColor", "yAxisLabelFont", "yAxisLabelExpression"
+		));
     /**
      * v6 boolean attributes removed in v7 that need a different attribute
      * name and/or value (rather than just stripping the {@code is} prefix).
@@ -368,6 +390,7 @@ public final class JrxmlV6ToV7Converter {
         renameExpressions(doc);
         cleanProperties(doc);
         renameBooleanPrefixAttributes(doc.getDocumentElement());
+        renameSingleLowercasePrefixAttributes(doc.getDocumentElement());
         renameAlignmentAttributes(doc.getDocumentElement());
         renameGeneralAttributes(doc.getDocumentElement());
         remapStretchTypeValues(doc.getDocumentElement());
@@ -486,9 +509,6 @@ public final class JrxmlV6ToV7Converter {
             }
         }
     }
-
-    // ─── Style fontSize normalisation ────────────────────────────
-
     private static void convertStyles(Document doc) {
         for (Element style : findElements(doc.getDocumentElement(), TAG_STYLE)) {
             renameBooleanPrefixOnElement(style);
@@ -497,6 +517,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
+    // ─── Style fontSize normalisation ────────────────────────────
     private static void normalizeFontSize(Element el) {
         if (!el.hasAttribute(ATTR_FONT_SIZE)) {
             return;
@@ -1205,6 +1226,41 @@ public final class JrxmlV6ToV7Converter {
                     || STUDIO_PROPERTY_PREFIXES.stream().anyMatch(name::startsWith)) {
                 removeElement(prop);
             }
+        }
+    }
+
+    private static void renameSingleLowercasePrefixAttributes(Element element) {
+		renameSingleLowercasePrefixOnElement(element);
+		NodeList children = element.getChildNodes();
+		for (int i = 0; i < children.getLength(); i++) {
+			Node child = children.item(i);
+			if (child.getNodeType() == Node.ELEMENT_NODE) {
+				renameSingleLowercasePrefixAttributes((Element) child);
+			}
+		}
+    }
+
+    private static void renameSingleLowercasePrefixOnElement(Element element) {
+    	// 1. rename element itself
+		String elementName = element.getLocalName() != null ? element.getLocalName() : element.getNodeName();
+        if (SINGLE_LOWERCASE_PREFIX_CHILDREN.contains(elementName)) {
+        	renameElement(element.getOwnerDocument(), element,
+        			elementName.substring(0, 2).toLowerCase() + elementName.substring(2));
+        }
+		// rename attributes
+        List<String[]> renames = new ArrayList<>();
+        NamedNodeMap attrs = element.getAttributes();
+        for (int i = 0; i < attrs.getLength(); i++) {
+            Attr a = (Attr) attrs.item(i);
+            String name = a.getLocalName() != null ? a.getLocalName() : a.getName();
+            if (SINGLE_LOWERCASE_PREFIX_CHILDREN.contains(name)) {
+                String newName = name.substring(0, 2).toLowerCase() + name.substring(2);
+                renames.add(new String[]{a.getName(), newName, a.getValue()});
+            }
+        }
+        for (String[] r : renames) {
+            element.removeAttribute(r[0]);
+            element.setAttribute(r[1], r[2]);
         }
     }
 

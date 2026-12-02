@@ -24,7 +24,7 @@ FROM accounts GROUP BY industry, billing_address_country]]>
 	</background>
 	<title>
 		<band height="258" splitType="Stretch">
-			<bar3DChart>
+			<barChart>
 				<chart evaluationTime="Report" renderType="svg">
 					<reportElement x="0" y="0" width="555" height="258" uuid="116a4a50-ad8b-416c-b2ef-c73ccfc8e459"/>
 					<chartTitle>
@@ -40,13 +40,15 @@ FROM accounts GROUP BY industry, billing_address_country]]>
 						<valueExpression><![CDATA[$F{accounts}]]></valueExpression>
 					</categorySeries>
 				</categoryDataset>
-				<bar3DPlot>
+				<barPlot isShowLabels="true">
 					<plot backcolor="#FFFFFF">
 						<seriesColor seriesOrder="0" color="#006080"/>
 					</plot>
-					<itemLabel/>
+					<itemLabel>
+						<font fontName="SansSerif" size="11"/>
+					</itemLabel>
 					<categoryAxisFormat>
-						<axisFormat verticalTickLabels="true">
+						<axisFormat verticalTickLabels="true" labelRotation="315.0">
 							<tickLabelFont>
 								<font fontName="Serif" size="11"/>
 							</tickLabelFont>
@@ -55,8 +57,8 @@ FROM accounts GROUP BY industry, billing_address_country]]>
 					<valueAxisFormat>
 						<axisFormat/>
 					</valueAxisFormat>
-				</bar3DPlot>
-			</bar3DChart>
+				</barPlot>
+			</barChart>
 		</band>
 	</title>
 	<pageHeader>

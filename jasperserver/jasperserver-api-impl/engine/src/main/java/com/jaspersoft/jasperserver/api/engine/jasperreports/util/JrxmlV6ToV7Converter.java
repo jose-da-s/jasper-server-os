@@ -1013,14 +1013,25 @@ public final class JrxmlV6ToV7Converter {
 					unwrapChildContents(tickLabelFont, "font");
 					renameAttributeIfPresent(tickLabelFont, "size", ATTR_FONT_SIZE);
 				}
+				if (axisFormat.hasAttribute("labelRotation")) {
+					String val = axisFormat.getAttribute("labelRotation");
+					axisFormat.removeAttribute("labelRotation");
+					plotRenamed.setAttribute("labelRotation", val);
+				}
 			}
-			// finally, unwrap xyzAxisFormat contents and prefix with xyz
-			// (e.g., <plot><categoryAxisFormat lineColor="#000001"> -> <plot cateogryAxisLineColor="#000001>) 
+			// finally, unwrap xyzAxisFormat contents and add xyz prefix to each element/attr
+			// except for the special cases handled in the for loop
 			String axisPrefix = axisFormatTag.replace("Format", "");
 			unwrapChildContents(plotRenamed, axisFormatTag, axisPrefix);
 		}
 		for (Element seriesColor : getChildElements(plotRenamed, "seriesColor")) {
 			renameAttributeIfPresent(seriesColor, "seriesOrder", "order");
+		}
+		for (Element itemLabel : getChildElements(plotRenamed, "itemLabel")) {
+			Element itemLabelFont = getChildElement(itemLabel, "font");
+			if (itemLabelFont != null) {
+				renameAttributeIfPresent(itemLabelFont, "size", ATTR_FONT_SIZE);
+			}
 		}
     }
 

@@ -26,7 +26,7 @@
 
     <!-- property settings -->
 
-    <!-- properties to specify current upgrade source and target version values -->
+	<!-- properties to specify current upgrade source and target version values -->
     <!-- these are used to help specify the sql update script to be executed    -->
     <property name="defaultUpgradeFromVersion" value="8.4" />
     <property name="defaultUpgradeToVersion" value="10.0" />
@@ -1940,11 +1940,11 @@
     </target>
 
     <target name="recreate-foodmart-db" description="Recreates FoodMart database">
-      <recreateDB systemName="foodmart" />
+      <recreateDB systemName="foodmart"/>
     </target>
 
     <target name="recreate-sugarcrm-db" description="Recreates SugarCRM database">
-      <recreateDB systemName="sugarcrm" />
+      <recreateDB systemName="sugarcrm"/>
     </target>
 
     <macrodef name="createAuditDBIfNotExists">
@@ -1955,7 +1955,7 @@
             <var name="displayNameOfDBToRecreate" value="${audit.db.displayName}" />
             <var name="nameOfDBForDBMSToRecreate" value="${audit.dbName}" />
 
-            <validateDB systemName="audit" dbUsername="@{dbUsername}" dbPassword="@{dbPassword}" phase="before" />
+            <validateDB systemName="audit" phase="before" />
             <if>
             	<and>
             		<equals arg1="${installType}" arg2="split" />
@@ -1987,7 +1987,7 @@
     </macrodef>
 
 	<macrodef name="createDB">
-		<attribute name="systemName"/> <!-- do not remove, is used in Oracle db.xml -->
+		<attribute name="systemName"/>
 		<attribute name="jdbcUrl"/>
 		<attribute name="dbUsername" default="${dbUsername}"/>
 		<attribute name="dbPassword" default="${dbPassword}"/>
@@ -2024,7 +2024,7 @@
     </macrodef>
 
     <macrodef name="dropDB">
-		<attribute name="systemName"/> <!-- do not remove, is used in Oracle db.xml -->
+		<attribute name="systemName"/>
 		<attribute name="jdbcUrl"/>
 		<attribute name="dbUsername" default="${dbUsername}"/>
 		<attribute name="dbPassword" default="${dbPassword}"/>

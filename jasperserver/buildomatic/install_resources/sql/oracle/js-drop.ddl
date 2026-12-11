@@ -101,27 +101,27 @@
 
     drop sequence hibernate_sequence;
 
-    DROP INDEX JIQuery_dataSource_index ON JIQuery;
-
-    DROP INDEX idx28_resource_id_idx ON JIReportThumbnail;
-
     DROP INDEX JIReportUnit_mainReport_index ON JIReportUnit;
 
     DROP INDEX JIReportUnit_query_index ON JIReportUnit;
 
     DROP INDEX idx29_reportDataSource_idx ON JIReportUnit;
 
-    DROP INDEX JIRole_tenantId_index ON JIRole;
+    DROP INDEX idx30_input_ctrl_id_idx ON JIReportUnitInputControl;
 
-    DROP INDEX JIUserRole_roleId_index ON JIUserRole;
+    DROP INDEX idx31_report_unit_id_idx ON JIReportUnitInputControl;
+
+    DROP INDEX idx32_report_unit_id_idx ON JIReportUnitResource;
+
+    DROP INDEX idx33_resource_id_idx ON JIReportUnitResource;
+
+    DROP INDEX JIUser_tenantId_index ON JIUser;
 
     DROP INDEX idx15_input_ctrl_id_idx ON JIInputControlQueryColumn;
 
-    DROP INDEX JIUserRole_userId_index ON JIUserRole;
+    DROP INDEX JIQuery_dataSource_index ON JIQuery;
 
-    DROP INDEX JITenant_parentId_index ON JITenant;
-
-    DROP INDEX JIUser_tenantId_index ON JIUser;
+    DROP INDEX idx28_resource_id_idx ON JIReportThumbnail;
 
     DROP INDEX idx27_destination_id_idx ON JIReportJobMailRecipient;
 
@@ -131,27 +131,27 @@
 
     DROP INDEX JIFavoriteResource_user_id_idx ON JIFavoriteResource;
 
-    DROP INDEX JIResource_childrenFolder_idx ON JIResource;
+    DROP INDEX idx21_recipientobjclass_idx ON JIObjectPermission;
 
     DROP INDEX JIFileResource_reference_index ON JIFileResource;
 
-    DROP INDEX JIResource_parent_folder_index ON JIResource;
+    DROP INDEX idx22_recipientobjid_idx ON JIObjectPermission;
 
     DROP INDEX idx35_parent_folder_idx ON JIResourceFolder;
 
-    DROP INDEX idx36_resource_id_idx ON JIVirtualDataSourceUriMap;
+    DROP INDEX JIRole_tenantId_index ON JIRole;
 
     DROP INDEX JIResourceFolder_version_index ON JIResourceFolder;
 
-    DROP INDEX uri_index ON JIObjectPermission;
+    DROP INDEX JIUserRole_roleId_index ON JIUserRole;
 
     DROP INDEX JIResourceFolder_hidden_index ON JIResourceFolder;
 
-    DROP INDEX idx21_recipientobjclass_idx ON JIObjectPermission;
+    DROP INDEX JIUserRole_userId_index ON JIUserRole;
 
     DROP INDEX JIInputControl_data_type_index ON JIInputControl;
 
-    DROP INDEX idx22_recipientobjid_idx ON JIObjectPermission;
+    DROP INDEX JITenant_parentId_index ON JITenant;
 
     DROP INDEX JIInputCtrl_list_of_values_idx ON JIInputControl;
 
@@ -165,20 +165,20 @@
 
     DROP INDEX JIReportJob_job_trigger_index ON JIReportJob;
 
-    DROP INDEX idx30_input_ctrl_id_idx ON JIReportUnitInputControl;
+    DROP INDEX JIResource_childrenFolder_idx ON JIResource;
 
     DROP INDEX idx26_mail_notification_idx ON JIReportJob;
 
-    DROP INDEX idx31_report_unit_id_idx ON JIReportUnitInputControl;
+    DROP INDEX JIResource_parent_folder_index ON JIResource;
 
     DROP INDEX JIReportJob_owner_index ON JIReportJob;
 
     DROP INDEX idxA1_resource_id_idx on JICustomDatasourceResource;
 
-    DROP INDEX idx32_report_unit_id_idx ON JIReportUnitResource;
+    DROP INDEX idx36_resource_id_idx ON JIVirtualDataSourceUriMap;
 
     DROP INDEX idx24_alert_id_idx ON JIReportAlertToAddress;
 
     DROP INDEX JIFavoriteResource_resource_id_idx ON JIFavoriteResource;
 
-    DROP INDEX idx33_resource_id_idx ON JIReportUnitResource;
+    DROP INDEX uri_index ON JIObjectPermission;

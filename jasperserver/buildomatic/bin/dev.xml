@@ -1386,7 +1386,8 @@
     </target>
 
 
-    <!--
+
+<!--
 
     <target name="maven-check-cve-ce">
         <runmaven dir="${js-path}">
@@ -1394,19 +1395,20 @@
             <arg value="-PDependencyCheckProfile"/>
         </runmaven>
     </target>
-    -->
-    <target name="maven-check-cve-ce">
-    <property name="cve.formats" value="HTML"/>
-    <property name="cve.outputDirectory" value="${js-path}/target"/>
-    <property name="failBuildOnCVSS.cli" value="0"/>
+-->
 
-     <runmaven dir="${js-path}">
-        <arg value="dependency-check:aggregate"/>
-        <arg value="-PDependencyCheckProfile"/>
-        <arg value="-Dformats=${cve.formats}"/>
-        <arg value="-DoutputDirectory=${cve.outputDirectory}"/>
-        <arg value="-DfailBuildOnCVSS=${failBuildOnCVSS.cli}"/>
-     </runmaven>
+    <target name="maven-check-cve-ce">
+        <property name="cve.formats" value="HTML"/>
+        <property name="cve.outputDirectory" value="${js-path}/target"/>
+        <property name="failBuildOnCVSS.cli" value="0"/>
+
+        <runmaven dir="${js-path}">
+            <arg value="dependency-check:aggregate"/>
+            <arg value="-PDependencyCheckProfile"/>
+            <arg value="-Dformats=${cve.formats}"/>
+            <arg value="-DoutputDirectory=${cve.outputDirectory}"/>
+            <arg value="-DfailBuildOnCVSS=${failBuildOnCVSS.cli}"/>
+        </runmaven>
     </target>
 
     <target name="maven-check-cve-pro">
@@ -1446,7 +1448,7 @@
             </fileset>
         </copy>
     </target>
-
+    <property name="odc.data.dir" value="${user.home}"/>
     <target name="get-cve-dependencies" depends="init-source-paths">
         <mkdir dir="${js-path}/target/dependency-check"/>
         <get src="${mvn-mirror}/org/owasp/dependency-check-ant/12.1.3/dependency-check-ant-12.1.3-release.zip"
@@ -1472,29 +1474,31 @@
 
     </target>
 
-	<target name="check-cve-ce" depends="init-source-paths,get-cve-dependencies, copy-extra-jars" description="CVE check analysis">
-      <property name="failBuildOnCVSS.check.cli" value="0"/>
-	  <dependency-check assemblyAnalyzerEnabled="false"
-                      projectname="Jasperserver-ce"
-	                    reportformat="ALL"
-	                    reportoutputdirectory="${js-path}/target"
-	                    failBuildOnCVSS="${failBuildOnCVSS.check.cli}"
-                      centralAnalyzerUseCache="false"
-                      ossIndexAnalyzerEnabled="false"
-                      nodeAuditAnalyzerUseCache="false"
-                      dataDirectory="${user.home}"
-	                    nvdApiKey="${env.NVD_API_KEY}">
-	    <suppressionfile path="suppress-cve-ce.xml" />
-	    <fileset dir="${js-path}/jasperserver-war/target/jasperserver/WEB-INF/lib">
-        <include name="**/*.jar"/>
-     	</fileset>
-    	<fileset dir="${js-path}/target/check-cve-jars">
-        <include name="**/*.jar"/>
-      </fileset>
-    </dependency-check>
-  </target>
+    <target name="check-cve-ce" depends="init-source-paths,get-cve-dependencies, copy-extra-jars" description="CVE check analysis">
+        <property name="failBuildOnCVSS.check.cli" value="0"/>
+        <dependency-check assemblyAnalyzerEnabled="false"
+                          projectname="Jasperserver-ce"
+                          reportformat="ALL"
+                          reportoutputdirectory="${js-path}/target"
+                          failBuildOnCVSS="${failBuildOnCVSS.check.cli}"
+                          centralAnalyzerUseCache="true"
+                          ossIndexAnalyzerEnabled="false"
+                          nodeAuditAnalyzerUseCache="false"
+                          dataDirectory="${odc.data.dir}"
+                          nvdApiKey="${env.NVD_API_KEY}"
+                          connectionTimeout="30000"
+                          readTimeout="120000">
+            <suppressionfile path="suppress-cve-ce.xml" />
+            <fileset dir="${js-path}/jasperserver-war/target/jasperserver/WEB-INF/lib">
+                <include name="**/*.jar"/>
+            </fileset>
+            <fileset dir="${js-path}/target/check-cve-jars">
+                <include name="**/*.jar"/>
+            </fileset>
+        </dependency-check>
+    </target>
 
-	<target name="check-cve-pro" depends="init-source-paths,get-cve-dependencies,copy-extra-jars" description="CVE check analysis">
+    <target name="check-cve-pro" depends="init-source-paths,get-cve-dependencies,copy-extra-jars" description="CVE check analysis">
 	    <dependency-check assemblyAnalyzerEnabled="false"
                           projectname="Jasperserver-pro"
 	                      reportoutputdirectory="${js-pro-path}/target"

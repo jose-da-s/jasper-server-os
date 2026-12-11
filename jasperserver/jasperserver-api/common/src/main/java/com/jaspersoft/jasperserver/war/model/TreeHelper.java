@@ -1,4 +1,6 @@
 /*
+ * Copyright (C) 2025-2026 the Jasper Server OS Authors
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2005-2023. Cloud Software Group, Inc. All Rights Reserved.
  * http://www.jaspersoft.com.
  *
@@ -54,7 +56,7 @@ public class TreeHelper {
      * @return root node for subtree
      */
     public static TreeNode getSubtree(ExecutionContext executionContext, 
-            TreeDataProvider dataProvider, String rootUri, List prefetchedUris, int depth) {
+            TreeDataProvider dataProvider, String rootUri, List<? extends String> prefetchedUris, int depth) {
         
         if (rootUri.length() == 0 /*|| rootUri.charAt(rootUri.length() - 1) != '/'*/) {
             rootUri = rootUri + '/';
@@ -65,11 +67,11 @@ public class TreeHelper {
             return null;
         }
         
-        List list = new ArrayList(prefetchedUris);
+        List<? extends String> list = new ArrayList<>(prefetchedUris);
         Collections.sort(list);
         
         MiniNode logicalTree = new MiniNode(rootUri);
-        for (Iterator iter = list.iterator(); iter.hasNext(); ) {
+        for (Iterator<? extends String> iter = list.iterator(); iter.hasNext(); ) {
             String uri = (String) iter.next();
             if (uri.indexOf(rootUri) != 0) {
                 // node is not a child of given root
@@ -101,52 +103,32 @@ public class TreeHelper {
     
     private static class MiniNode {
         private String uri;
-        private Map/*<String uri, MiniNode node>*/ children = new HashMap();
+        private Map<String, MiniNode> children = new HashMap<>();
         MiniNode (String uri) {
             this.uri = uri;
         }
-        Map getChildren() {
+        Map<String, MiniNode> getChildren() {
             return children;
         }
     }
-    
-//    private static void processMiniNode(ExecutionContext executionContext,
-//            TreeDataProvider dataProvider, TreeNode root, MiniNode node) {
-//
-//        List children = dataProvider.getChildren(executionContext, root.getUriString(), 0);
-//        if (children != null) {
-//            root.getChildren().addAll(children);
-//        } else {
-//            return;
-//        }
-//        for (Iterator iter = node.getChildren().keySet().iterator(); iter.hasNext(); ) {
-//            String uri = (String) iter.next();
-//            MiniNode ch = (MiniNode) node.getChildren().get(uri);
-//            TreeNode cn = findChildByUri(root, uri);
-//            if (cn != null && !ch.getChildren().isEmpty()) {
-//                processMiniNode(executionContext, dataProvider, cn, ch);
-//            }
-//        }
-//    }
 
     private static void processMiniNode(ExecutionContext executionContext,
             TreeDataProvider dataProvider, TreeNode root, MiniNode node, int depth) {
 
-        List children = dataProvider.getChildren(executionContext, root.getUriString(), 0);
+        List<TreeNode> children = dataProvider.getChildren(executionContext, root.getUriString(), 0);
         if (children != null) {
-//            root.getChildren().addAll(children);
-            List newChildren = new ArrayList(children);
+            List<TreeNode> newChildren = new ArrayList<>(children);
             root.getChildren().clear();
             root.getChildren().addAll(newChildren);
         } else {
             return;
         }
-        for (Iterator iter = node.getChildren().keySet().iterator(); iter.hasNext(); ) {
+        for (Iterator<String> iter = node.getChildren().keySet().iterator(); iter.hasNext(); ) {
             String uri = (String) iter.next();
             MiniNode ch = (MiniNode) node.getChildren().get(uri);
             TreeNode cn = findChildByUri(root, uri);
             if (depth > 0) {
-                List nodeChildren = dataProvider.getChildren(executionContext, cn.getUriString(), 0);
+                List<TreeNode> nodeChildren = dataProvider.getChildren(executionContext, cn.getUriString(), 0);
                 if (nodeChildren != null) {
                     cn.getChildren().addAll(nodeChildren);
                 }
@@ -158,9 +140,9 @@ public class TreeHelper {
     }
     
     private static TreeNode findChildByUri(TreeNode parent, String uri) {
-        List children = parent.getChildren();
+        List<TreeNode> children = parent.getChildren();
         if (children != null) {
-            for (Iterator iter = children.iterator(); iter.hasNext(); ) {
+            for (Iterator<TreeNode> iter = children.iterator(); iter.hasNext(); ) {
                 TreeNode cn = (TreeNode) iter.next();
                 if (cn.getUriString().equals(uri)) {
                     return cn;

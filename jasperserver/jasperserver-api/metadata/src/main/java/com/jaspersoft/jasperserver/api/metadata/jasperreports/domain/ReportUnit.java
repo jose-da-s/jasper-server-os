@@ -1,4 +1,6 @@
 /*
+ * Copyright (C) 2025-2026 the Jasper Server OS Authors
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2005-2023. Cloud Software Group, Inc. All Rights Reserved.
  * http://www.jaspersoft.com.
  *
@@ -182,7 +184,7 @@ public interface ReportUnit extends Resource, ResourceContainer, InputControlsCo
 	 * Gets a list of {@link ResourceReference} objects for each of the resources contained by the ReportUnit
 	 * @return list of report unit resources
 	 */
-	public List getResources();
+	public List<ResourceReference> getResources();
 
 	/**
 	 * get the local resource with the given name
@@ -196,7 +198,7 @@ public interface ReportUnit extends Resource, ResourceContainer, InputControlsCo
 	 * contain ResourceReference objects referring to the actual resources.
 	 * @param resources list of ResourceReferences
 	 */
-	public void setResources(List resources);
+	public void setResources(List<ResourceReference> resources);
 
 	/**
 	 * add a FileResource to the report unit

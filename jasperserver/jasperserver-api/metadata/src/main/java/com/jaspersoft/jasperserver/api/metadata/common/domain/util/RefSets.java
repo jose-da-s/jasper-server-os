@@ -1,4 +1,6 @@
 /*
+ * Copyright (C) 2025-2026 the Jasper Server OS Authors
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2005-2023. Cloud Software Group, Inc. All Rights Reserved.
  * http://www.jaspersoft.com.
  *
@@ -22,15 +24,11 @@
 package com.jaspersoft.jasperserver.api.metadata.common.domain.util;
 
 import com.google.common.base.*;
-import com.google.common.collect.Collections2;
 import com.google.common.collect.FluentIterable;
-import com.google.common.collect.ImmutableSet;
-import com.jaspersoft.jasperserver.api.metadata.common.domain.InputControl;
 import com.jaspersoft.jasperserver.api.metadata.common.domain.ReferenceDescriptor;
 import com.jaspersoft.jasperserver.api.metadata.common.domain.ResourceReference;
 import com.jaspersoft.jasperserver.api.metadata.common.domain.SourceDescriptor;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
@@ -70,24 +68,24 @@ public class RefSets {
         return filter(references, RESOLVED_PREDICATE);
     }
 
-    public static  <R extends SourceDescriptor, T extends ReferenceDescriptor> Set<R> collectSources(Set<T> references) {
+    public static  <T extends ReferenceDescriptor> Set<SourceDescriptor> collectSources(Set<T> references) {
         Preconditions.checkNotNull(references);
 
-        return FluentIterable.from(references).transformAndConcat(new Function<T, Set<R>>() {
-            @Override
-            public Set<R> apply(T input) {
-                return (Set<R>) input.getSources();
+        return FluentIterable.from(references).transformAndConcat(new Function<T, Set<SourceDescriptor>>() {
+			@Override
+            public Set<SourceDescriptor> apply(T input) {
+                return (Set<SourceDescriptor>) input.getSources();
             }
         }).toSet();
     }
 
-    public static  <R extends SourceDescriptor, T extends ReferenceDescriptor> Set<R> collectUnresolvedSources(Set<T> references) {
+    public static  <T extends ReferenceDescriptor> Set<SourceDescriptor> collectUnresolvedSources(Set<T> references) {
         Preconditions.checkNotNull(references);
 
-        return FluentIterable.from(references).filter(UNRESOLVED_PREDICATE).transformAndConcat(new Function<T, Set<R>>() {
+        return FluentIterable.from(references).filter(UNRESOLVED_PREDICATE).transformAndConcat(new Function<T, Set<SourceDescriptor>>() {
             @Override
-            public Set<R> apply(T input) {
-                return (Set<R>) input.getSources();
+            public Set<SourceDescriptor> apply(T input) {
+                return (Set<SourceDescriptor>) input.getSources();
             }
         }).toSet();
     }
@@ -112,10 +110,10 @@ public class RefSets {
         return references;
     }
 
-    public static <T extends ReferenceDescriptor> Set<T> newSet(List<ResourceReference> inputControls) {
+    public static Set<ReferenceDescriptor> newSet(List<ResourceReference> inputControls) {
         Preconditions.checkNotNull(inputControls);
 
-        return (Set<T>) newHashSet(FluentIterable.from(inputControls).transform(new Function<ResourceReference, ReferenceDescriptor>() {
+        return newHashSet(FluentIterable.from(inputControls).transform(new Function<ResourceReference, ReferenceDescriptor>() {
             @Override
             public ReferenceDescriptor apply(ResourceReference input) {
                 if (input.isLocal() && input.getLocalResource() instanceof ReferenceDescriptor) {

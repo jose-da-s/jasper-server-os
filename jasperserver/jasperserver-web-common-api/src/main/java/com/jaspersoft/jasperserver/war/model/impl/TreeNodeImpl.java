@@ -1,4 +1,6 @@
 /*
+ * Copyright (C) 2025-2026 the Jasper Server OS Authors
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2005-2023. Cloud Software Group, Inc. All Rights Reserved.
  * http://www.jaspersoft.com.
  *
@@ -50,7 +52,7 @@ public class TreeNodeImpl implements TreeNode {
     protected String tooltip;
     protected JSONObject extraProperty;
     
-    protected List children = new ArrayList();
+    protected List<TreeNode> children = new ArrayList<>();
     
     protected TreeDataProvider dataProvider;
     
@@ -83,7 +85,7 @@ public class TreeNodeImpl implements TreeNode {
         this.extraProperty = extraProperty;
     }
     
-    public List getChildren() {
+    public List<TreeNode> getChildren() {
         return children;
     }
 
@@ -166,50 +168,6 @@ public class TreeNodeImpl implements TreeNode {
     }
 
     public String toJSONString() {
-//        StringBuffer sb = new StringBuffer();
-//
-//        sb.append("{\"id\":\"").append(id).append("\",")
-//            .append("\"label\":\"").append(escape(label)).append("\",")
-//            .append("\"type\":\"").append(type).append("\",")
-//            .append("\"uri\":\"").append(uri).append("\"");
-//
-//        if(fontStyle != null) {
-//            sb.append(",\"fontStyle\":\"").append(fontStyle).append("\"");
-//        }
-//        if (fontWeight != null) {
-//            sb.append(",\"fontWeight\":\"").append(fontWeight).append("\"");
-//        }
-//        if (fontColor != null) {
-//            sb.append(",\"fontColor\":\"").append(fontColor).append("\"");
-//        }
-//
-//        if (order > Integer.MIN_VALUE) {
-//        	sb.append(",\"order\":").append(order);
-//        }
-//
-//        if (tooltip != null) {
-//        	sb.append(",\"tooltip\":\"").append(tooltip).append("\"");
-//        }
-//
-//        if (extraProperty != null) {
-//            sb.append(",\"extra\":").append(extraProperty.toJSONString());
-//        }
-//
-//        if (!children.isEmpty()) {
-//            sb.append(",\"children\":[");
-//            for (Iterator iter = children.iterator(); iter.hasNext(); ) {
-//                TreeNode child = (TreeNode) iter.next();
-//                sb.append(child.toJSONString());
-//                if (iter.hasNext()) {
-//                    sb.append(',');
-//                }
-//            }
-//            sb.append(']');
-//        }
-//
-//        sb.append('}');
-//
-//        return sb.toString();
 
         org.json.JSONObject jsonObject = new org.json.JSONObject();
         try {
@@ -246,8 +204,8 @@ public class TreeNodeImpl implements TreeNode {
 
             if (!children.isEmpty()) {
                 org.json.JSONArray jsonArray = new org.json.JSONArray();
-                for (Object child : children) {
-                    jsonArray.put(new org.json.JSONObject(((TreeNode) child).toJSONString()));
+                for (TreeNode child : children) {
+                    jsonArray.put(new org.json.JSONObject(child.toJSONString()));
                 }
                 jsonObject.put("children", jsonArray);
             }
@@ -271,8 +229,8 @@ public class TreeNodeImpl implements TreeNode {
 		cn.setTooltip(tooltip);
 		if (deep) {
 			if (children != null && children.size() > 0) {
-				for (Iterator iter = children.iterator(); iter.hasNext(); ) {
-					TreeNode chClone = ((TreeNode) iter.next()).clone(deep);
+				for (Iterator<TreeNode> iter = children.iterator(); iter.hasNext(); ) {
+					TreeNode chClone = iter.next().clone(deep);
 					cn.getChildren().add(chClone);
 				}
 			}
@@ -281,7 +239,7 @@ public class TreeNodeImpl implements TreeNode {
 			}
 		} else {
 			cn.extraProperty = extraProperty;
-			cn.children = new ArrayList(children);
+			cn.children = new ArrayList<>(children);
 		}
 		return cn;
 	}

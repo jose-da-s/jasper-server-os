@@ -1,4 +1,6 @@
 /*
+ * Copyright (C) 2025-2026 the Jasper Server OS Authors
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2005-2023. Cloud Software Group, Inc. All Rights Reserved.
  * http://www.jaspersoft.com.
  *
@@ -346,7 +348,7 @@ public class ReportSchedulingFacade
 //        formatNamesMap.put(ReportJob.OUTPUT_FORMAT_ODS, "ODS");       
 
         StringBuilder sb = new StringBuilder();
-        for (Object outputFormat: job.getOutputFormats()) {
+        for (Byte outputFormat: job.getOutputFormatsSet()) {
             if (sb.length() > 0) {
                 sb.append(",");
             }

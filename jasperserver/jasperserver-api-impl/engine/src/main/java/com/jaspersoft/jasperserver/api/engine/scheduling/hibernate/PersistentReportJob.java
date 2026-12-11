@@ -1,4 +1,6 @@
 /*
+ * Copyright (C) 2025-2026 the Jasper Server OS Authors
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2005-2023. Cloud Software Group, Inc. All Rights Reserved.
  * http://www.jaspersoft.com.
  *
@@ -128,7 +130,7 @@ public class PersistentReportJob {
 		this.alert = alert;
 	}
 
-	@SuppressWarnings({ "deprecation", "rawtypes", "unchecked" })
+	@SuppressWarnings({ "rawtypes"})
 	public void copyFrom(
 			ReportJob job, 
 			HibernateTemplate hibernateTemplate, 
@@ -173,7 +175,7 @@ public class PersistentReportJob {
 		copySource(job);
 		copyTrigger(job, hibernateTemplate, unusedEntities);
 		setBaseOutputFilename(job.getBaseOutputFilename());
-		setOutputFormats(job.getOutputFormats() != null ? new HashSet(job.getOutputFormats()) : null);
+		setOutputFormats(job.getOutputFormatsSet() != null ? new HashSet<>(job.getOutputFormatsSet()) : null);
 		setOutputLocale(job.getOutputLocale());
 		copyMailNotification(job, unusedEntities);
         copyAlert(job, unusedEntities);
@@ -355,7 +357,7 @@ public class PersistentReportJob {
         else setAlert(new PersistentReportJobAlert());
     }
 
-    @SuppressWarnings({ "rawtypes", "unchecked", "deprecation" })
+    @SuppressWarnings({"unchecked"})
 	public ReportJob toClient(ProfileAttributeService profileAttributeService, ExecutionContext context) {
 		ReportJob job = new ReportJob();
 		job.setId(getId());
@@ -368,7 +370,7 @@ public class PersistentReportJob {
 		job.setSource(getSource().toClient());
 		job.setTrigger(getTrigger().toClient());
 		job.setBaseOutputFilename(getBaseOutputFilename());
-		job.setOutputFormats(getOutputFormats() == null ? null : new HashSet(getOutputFormats()));
+		job.setOutputFormatsSet(getOutputFormats() == null ? null : new HashSet<>(getOutputFormats()));
 		job.setOutputLocale(getOutputLocale());
 		job.setContentRepositoryDestination(getContentRepositoryDestination().toClient(profileAttributeService, getOwner(), context));
 		job.setMailNotification(getMailNotification() == null ? null : getMailNotification().toClient());

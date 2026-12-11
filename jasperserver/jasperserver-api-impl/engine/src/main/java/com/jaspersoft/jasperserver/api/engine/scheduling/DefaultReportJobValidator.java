@@ -1,6 +1,4 @@
 /*
- * Copyright (C) 2025 the Jasper Server OS Authors
- * SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2025-2026 the Jasper Server OS Authors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2005-2023. Cloud Software Group, Inc. All Rights Reserved.
@@ -276,7 +274,7 @@ public class DefaultReportJobValidator implements ReportJobValidator, Applicatio
 			}
 		}
 
-		Set outputFormats = job.getOutputFormats();
+		Set<Byte> outputFormats = job.getOutputFormatsSet();
 		if (outputFormats == null || outputFormats.isEmpty()) {
 			errors.add(new ValidationErrorImpl("error.report.job.no.output.formats", null, "No output formats are selected for the job.", "outputFormats"));
 		}

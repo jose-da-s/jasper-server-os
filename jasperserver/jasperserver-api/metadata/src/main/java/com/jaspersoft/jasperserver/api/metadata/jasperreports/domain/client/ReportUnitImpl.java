@@ -1,4 +1,6 @@
 /*
+ * Copyright (C) 2025-2026 the Jasper Server OS Authors
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2005-2023. Cloud Software Group, Inc. All Rights Reserved.
  * http://www.jaspersoft.com.
  *
@@ -59,9 +61,9 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
 
     private ResourceReference dataSource = null;
     private ResourceReference query = null;
-    private List inputControls;
+    private List<ResourceReference> inputControls;
     private ResourceReference mainReport = null;
-    private List resources;
+    private List<ResourceReference> resources;
     private String inputControlRenderingView;
     private String reportRenderingView;
     private boolean alwaysPromptControls;
@@ -69,8 +71,8 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
     private Long dataSnapshotId;
 
     public ReportUnitImpl() {
-        resources = new ArrayList();
-        inputControls = new ArrayList();
+        resources = new ArrayList<>();
+        inputControls = new ArrayList<>();
     }
 
     public ResourceReference getDataSource() {
@@ -97,7 +99,7 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
         this.query = query;
     }
 
-    public List getInputControls() {
+    public List<ResourceReference> getInputControls() {
         return inputControls;
     }
 
@@ -106,10 +108,10 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
     }
 
     public InputControl getInputControl(String name) {
-        ListIterator it = inputControlsLocalNameLocator(name).positionBefore();
+        ListIterator<ResourceReference> it = inputControlsLocalNameLocator(name).positionBefore();
         InputControl inputControl;
         if (it.hasNext()) {
-            inputControl = (InputControl) ((ResourceReference) it.next()).getLocalResource();
+            inputControl = (InputControl) (it.next()).getLocalResource();
         } else {
             inputControl = null;
         }
@@ -128,11 +130,11 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
         setMainReport(new ResourceReference(referenceURI));
     }
 
-    public List getResources() {
+    public List<ResourceReference> getResources() {
         return resources;
     }
 
-    public void setResources(List resources) {
+    public void setResources(List<ResourceReference> resources) {
         this.resources = resources;
     }
 
@@ -198,7 +200,7 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
 
     public FileResource removeResourceLocal(String name) {
         FileResource removed = null;
-        for (Iterator it = resources.iterator(); it.hasNext(); ) {
+        for (Iterator<ResourceReference> it = resources.iterator(); it.hasNext(); ) {
             ResourceReference resourceRef = (ResourceReference) it.next();
             if (resourceRef.isLocal()) {
                 FileResource resource = (FileResource) resourceRef.getLocalResource();
@@ -214,7 +216,7 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
 
     public boolean removeResourceReference(String referenceURI) {
         boolean removed = false;
-        for (Iterator it = resources.iterator(); it.hasNext(); ) {
+        for (Iterator<ResourceReference> it = resources.iterator(); it.hasNext(); ) {
             ResourceReference resourceRef = (ResourceReference) it.next();
             if (!resourceRef.isLocal() && resourceRef.getReferenceURI().equals(referenceURI)) {
                 it.remove();
@@ -237,7 +239,7 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
         addInputControl(new ResourceReference(referenceURI));
     }
 
-    public void setInputControls(List inputControls) {
+    public void setInputControls(List<ResourceReference> inputControls) {
         this.inputControls = inputControls;
     }
 
@@ -250,10 +252,10 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
     }
 
     public InputControl removeInputControlLocal(String name) {
-        ListIterator it = inputControlsLocalNameLocator(name).positionBefore();
+        ListIterator<ResourceReference> it = inputControlsLocalNameLocator(name).positionBefore();
         InputControl removed;
         if (it.hasNext()) {
-            removed = (InputControl) ((ResourceReference) it.next()).getLocalResource();
+            removed = (InputControl) (it.next()).getLocalResource();
             it.remove();
         } else {
             removed = null;
@@ -262,7 +264,7 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
     }
 
     public boolean removeInputControlReference(String referenceURI) {
-        ListIterator it = inputControlsReferenceLocator(referenceURI).positionBefore();
+        ListIterator<ResourceReference> it = inputControlsReferenceLocator(referenceURI).positionBefore();
         boolean remove = it.hasNext();
         if (remove) {
             it.remove();
@@ -271,14 +273,14 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
     }
 
     protected static abstract class ResourceListLocator {
-        private final List resources;
+        private final List<ResourceReference> resources;
 
-        public ResourceListLocator(List resources) {
+        public ResourceListLocator(List<ResourceReference> resources) {
             this.resources = resources;
         }
 
-        public ListIterator positionBefore() {
-            ListIterator it = resources.listIterator();
+        public ListIterator<ResourceReference> positionBefore() {
+            ListIterator<ResourceReference> it = resources.listIterator();
             while (it.hasNext()) {
                 ResourceReference ref = (ResourceReference) it.next();
                 if (matches(ref)) {
@@ -295,7 +297,7 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
     protected static class ResourceListReferenceLocator extends ResourceListLocator {
         private final String referenceURI;
 
-        public ResourceListReferenceLocator(List resources, String referenceURI) {
+        public ResourceListReferenceLocator(List<ResourceReference> resources, String referenceURI) {
             super(resources);
             this.referenceURI = referenceURI;
         }
@@ -308,7 +310,7 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
     protected static class ResourceListLocalNameLocator extends ResourceListLocator {
         private final String localName;
 
-        public ResourceListLocalNameLocator(List resources, String localName) {
+        public ResourceListLocalNameLocator(List<ResourceReference> resources, String localName) {
             super(resources);
             this.localName = localName;
         }
@@ -351,7 +353,7 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
     }
 
     protected void replaceInputControl(ResourceListLocator locator, ResourceReference inputControlRef) {
-        ListIterator it = locator.positionBefore();
+        ListIterator<ResourceReference> it = locator.positionBefore();
         if (it.hasNext()) {
             it.next();
             it.set(inputControlRef);
@@ -363,7 +365,7 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
     public FileResource getResourceLocal(String name) {
         FileResource resource = null;
         if (resources != null && !resources.isEmpty()) {
-            for (Iterator iter = resources.iterator(); iter.hasNext(); ) {
+            for (Iterator<ResourceReference> iter = resources.iterator(); iter.hasNext(); ) {
                 ResourceReference resourceRef = (ResourceReference) iter.next();
                 if (resourceRef.isLocal()) {
                     FileResource res = (FileResource) resourceRef.getLocalResource();
@@ -377,7 +379,7 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
         return resource;
     }
 
-    protected Class getImplementingItf() {
+    protected Class<ReportUnit> getImplementingItf() {
         return ReportUnit.class;
     }
 
@@ -392,7 +394,7 @@ public class ReportUnitImpl extends ResourceImpl implements ReportUnit,
     @Override
     public void checkReferences() {
         if (dataSource != null && dataSource.isLocal() &&  dataSource.getLocalResource() instanceof ReferenceNormalizer) {
-            ((ReferenceNormalizer) dataSource.getLocalResource()).checkReferences();
+            ((ReferenceNormalizer<?>) dataSource.getLocalResource()).checkReferences();
         }
         resolveAll(checkAllSources(newSet(getInputControls())));
     }

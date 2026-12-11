@@ -1,4 +1,6 @@
 /*
+ * Copyright (C) 2025-2026 the Jasper Server OS Authors
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2005-2023. Cloud Software Group, Inc. All Rights Reserved.
  * http://www.jaspersoft.com.
  *
@@ -58,6 +60,6 @@ public interface TreeDataProvider extends Serializable {
      * @param depth children tree depth to be preloaded
      * @return List of TreeNode instances OR null if parent not found
      */
-    public List/*<TreeNode>*/ getChildren(ExecutionContext executionContext, String parentUri, int depth);
+    public List<TreeNode> getChildren(ExecutionContext executionContext, String parentUri, int depth);
 
 }

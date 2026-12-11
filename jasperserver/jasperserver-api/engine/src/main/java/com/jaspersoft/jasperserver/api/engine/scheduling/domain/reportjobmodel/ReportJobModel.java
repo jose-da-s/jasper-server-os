@@ -540,7 +540,7 @@ public class ReportJobModel extends ReportJob {
      *
      * @param outputFormat the output format key
      * @return <code>true</code> if the ouput was not already present in the job
-     * @see #setOutputFormats(Set)
+     * @see #setOutputFormatsSet(Set)
      */
     public boolean addOutputFormat(byte outputFormat) {
         isOutputFormatsModified = true;

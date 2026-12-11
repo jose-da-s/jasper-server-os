@@ -1,4 +1,6 @@
 /*
+ * Copyright (C) 2025-2026 the Jasper Server OS Authors
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2005-2023. Cloud Software Group, Inc. All Rights Reserved.
  * http://www.jaspersoft.com.
  *
@@ -84,15 +86,15 @@ public class ReportJobBean {
 	}
 
 	protected byte[] copyOutputFormatsFrom(ReportJob job) {
-		Set jobFormats = job.getOutputFormats();
+		Set<Byte> jobFormats = job.getOutputFormatsSet();
 		byte[] formats;
 		if (jobFormats == null || jobFormats.isEmpty()) {
 			formats = null;
 		} else {
 			formats = new byte[jobFormats.size()];
 			int c = 0;
-			for (Iterator it = jobFormats.iterator(); it.hasNext(); ++c) {
-				Byte format = (Byte) it.next();
+			for (Iterator<Byte> it = jobFormats.iterator(); it.hasNext(); ++c) {
+				Byte format = it.next();
 				formats[c] = format.byteValue();
 			}
 		}
@@ -179,7 +181,7 @@ public class ReportJobBean {
 		job.setTrigger(copyTriggerTo());
 		job.setSource(copySourceTo(newReportUri, configuration, context, importContext));
 		job.setBaseOutputFilename(getBaseOutputFilename());
-		job.setOutputFormats(copyOutputFormatsTo());
+		job.setOutputFormatsSet(copyOutputFormatsTo());
 		job.setOutputLocale(getOutputLocale());
 		job.setContentRepositoryDestination(copyRepositoryDestinationTo(importContext));
 		job.setMailNotification(copyMailNotificationTo());

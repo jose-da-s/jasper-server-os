@@ -82,35 +82,35 @@ public class ReportJob implements Serializable {
 	/**
 	 * PDF output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see <>
 	 */
 	public static final byte OUTPUT_FORMAT_PDF = 1;//FIXME consider removing these constants
 
 	/**
 	 * HTML output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_HTML = 2;
 
 	/**
 	 * XLS output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_XLS = 3;
 
 	/**
 	 * RTF output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_RTF = 4;
 
 	/**
 	 * CSV output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 * @since 2.0.0
 	 */
 	public static final byte OUTPUT_FORMAT_CSV = 5;
@@ -118,7 +118,7 @@ public class ReportJob implements Serializable {
 	/**
 	 * ODT output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 * @since 3.7.0
 	 */
 	public static final byte OUTPUT_FORMAT_ODT = 6;
@@ -126,7 +126,7 @@ public class ReportJob implements Serializable {
 	/**
 	 * TXT output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 * @since 3.7.0
 	 */
 	public static final byte OUTPUT_FORMAT_TXT = 7;
@@ -134,7 +134,7 @@ public class ReportJob implements Serializable {
 	/**
 	 * DOCX output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 * @since 3.7.0
 	 */
 	public static final byte OUTPUT_FORMAT_DOCX = 8;
@@ -142,7 +142,7 @@ public class ReportJob implements Serializable {
 	/**
 	 * ODS output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 * @since 3.7.0
 	 */
 	public static final byte OUTPUT_FORMAT_ODS = 9;
@@ -150,7 +150,7 @@ public class ReportJob implements Serializable {
 	/**
 	 * XLSX output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 * @since 3.7.0
 	 */
 	public static final byte OUTPUT_FORMAT_XLSX = 10;
@@ -158,28 +158,28 @@ public class ReportJob implements Serializable {
 	/**
 	 * Non paginated XLS output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_XLS_NOPAG = 11;
 
 	/**
 	 * Non paginated XLSX output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_XLSX_NOPAG = 12;
 
 	/**
 	 * Non paginated PPTX output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_PPTX = 14;
 
 	/**
 	 * Non paginated PPTX output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_JSON = 15;
 
@@ -187,7 +187,7 @@ public class ReportJob implements Serializable {
 	/**
 	 * Non paginated PNG output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 
 	public static final byte OUTPUT_FORMAT_PNG= 16;
@@ -195,7 +195,7 @@ public class ReportJob implements Serializable {
 	/**
 	 * CSV Metadata output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 
 	public static final byte OUTPUT_FORMAT_DATA_CSV= 17;
@@ -203,7 +203,7 @@ public class ReportJob implements Serializable {
 	/**
 	 * XLSX Metadata output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 
 	public static final byte OUTPUT_FORMAT_DATA_XLSX= 18;
@@ -211,70 +211,70 @@ public class ReportJob implements Serializable {
 	/**
 	 * Report unit with data snapshot output format.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_DATA_SNAPSHOT = 100;
 
 	/**
 	 * Dashboard detailed PDF output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_PDF_DETAILED = 110;
 
 	/**
 	 * Dashboard detailed XLS output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_XLS_DETAILED = 111;
 
 	/**
 	 * Dashboard detailed RTF output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_RTF_DETAILED = 112;
 
 	/**
 	 * Dashboard detailed CSV output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_CSV_DETAILED = 113;
 
 	/**
 	 * Dashboard detailed ODT output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_ODT_DETAILED = 114;
 
 	/**
 	 * Dashboard detailed DOCX output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_DOCX_DETAILED = 115;
 
 	/**
 	 * Dashboard detailed ODS output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_ODS_DETAILED = 116;
 
 	/**
 	 * Dashboard detailed XLSX output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_XLSX_DETAILED = 117;
 
 	/**
 	 * Non paginated PPTX output constant.
 	 *
-	 * @see #getOutputFormats()
+	 * @see #getOutputFormatsSet()
 	 */
 	public static final byte OUTPUT_FORMAT_PPTX_DETAILED = 118;
 
@@ -453,7 +453,7 @@ public class ReportJob implements Serializable {
 	 */
 	public void setMailNotification(ReportJobMailNotification mailNotification) {
         if ((contentRepositoryDestination != null && !contentRepositoryDestination.isSaveToRepository()) &&
-            (mailNotification != null && mailNotification.getResultSendTypeCode() == mailNotification.RESULT_SEND)) {
+            (mailNotification != null && mailNotification.getResultSendTypeCode() == ReportJobMailNotification.RESULT_SEND)) {
             throw new JSException("Cannot send mail notifications contain links of the job output in repository when saving to repository function is disabled.");
         }
 		this.mailNotification = mailNotification;
@@ -491,7 +491,7 @@ public class ReportJob implements Serializable {
 	public void setContentRepositoryDestination(
 			ReportJobRepositoryDestination contentRepositoryDestination) {
         if ((contentRepositoryDestination != null && !contentRepositoryDestination.isSaveToRepository()) &&
-            (mailNotification != null && mailNotification.getResultSendTypeCode() == mailNotification.RESULT_SEND)) {
+            (mailNotification != null && mailNotification.getResultSendTypeCode() == ReportJobMailNotification.RESULT_SEND)) {
             throw new JSException("Cannot send mail notifications contain links of the job output in repository when saving to repository function is disabled.");
         }
 		this.contentRepositoryDestination = contentRepositoryDestination;
@@ -621,23 +621,6 @@ public class ReportJob implements Serializable {
 		this.baseOutputFilename = baseOutputFilename;
 	}
 
-	/**
-	 * Returns the set of output formats what will be generated by the job.
-	 *
-	 * <p>
-	 * The output formats are returned as <code>java.lang.Byte</code> keys.
-	 * A output format key can be one of the <code>OUTPUT_FORMAT_*</code>,
-	 * or a different format for which support has been added as a customization.
-	 * </p>
-	 *
-	 * @return a set of output formats as <code>java.lang.Byte</code> keys
-     * @deprecated use #getOutputFormatsSet() with parametrized Set as output
-     */
-	@XmlTransient
-    public Set getOutputFormats() {
-        return getOutputFormatsSet();
-    }
-
     /**
      * Returns the set of output formats what will be generated by the job.
      *
@@ -660,18 +643,6 @@ public class ReportJob implements Serializable {
 	 *
 	 * @param outputFormats the set of output formats as
 	 * <code>java.lang.Byte</code> keys
-	 * @see #getOutputFormats()
-     * @deprecated use #setOutputFormatsSet(Set<Byte> outputFormats) with parametrized Set as input
-	 */
-	public void setOutputFormats(Set outputFormats) {
-		setOutputFormatsSet(outputFormats);
-	}
-
-	/**
-	 * Sets the list of output formats that will be generated by the job.
-	 *
-	 * @param outputFormats the set of output formats as
-	 * <code>java.lang.Byte</code> keys
 	 * @see #getOutputFormatsSet()
 	 */
 	public void setOutputFormatsSet(Set<Byte> outputFormats) {
@@ -683,7 +654,7 @@ public class ReportJob implements Serializable {
 	 *
 	 * @param outputFormat the output format key
 	 * @return <code>true</code> if the ouput was not already present in the job
-	 * @see #setOutputFormats(Set)
+	 * @see #setOutputFormatsSet(Set<Byte>)
 	 */
 	public boolean addOutputFormat(byte outputFormat) {
 		return outputFormats.add(outputFormat);
@@ -696,7 +667,7 @@ public class ReportJob implements Serializable {
 	 * @return <code>true</code> if the output format was present in the job
 	 */
 	public boolean removeOutputFormat(byte outputFormat) {
-		return outputFormats.remove(new Byte(outputFormat));
+		return outputFormats.remove(Byte.valueOf(outputFormat));
 	}
 
 	/**
@@ -863,8 +834,8 @@ public class ReportJob implements Serializable {
 		this.setCreationDate(job.getCreationDate());
 		this.setLabel(job.getLabel());
 		this.setBaseOutputFilename(job.getBaseOutputFilename());
-		this.setOutputFormats(new HashSet(job.getOutputFormats()));
-		this.setOutputFormatsSet(new HashSet(job.getOutputFormatsSet()));
+		this.setOutputFormatsSet(new HashSet<>(job.getOutputFormatsSet()));
+		this.setOutputFormatsSet(new HashSet<>(job.getOutputFormatsSet()));
 		this.setUsername(job.getUsername());
 		this.setOutputLocale(job.getOutputLocale());
 	}
@@ -890,7 +861,7 @@ public class ReportJob implements Serializable {
         if (jobModel.isSourceModified()) copySource(jobModel.getSourceModel());
         if (jobModel.isBaseOutputFileNameModified()) setBaseOutputFilename(jobModel.getBaseOutputFilename());
         if (jobModel.isOutputFormatsModified()) {
-            if (jobModel.getOutputFormatsSet() == null) setOutputFormats(new HashSet());
+            if (jobModel.getOutputFormatsSet() == null) setOutputFormatsSet(new HashSet<>());
             else {
                 HashSet<Byte> copiedFormats = new HashSet<Byte>(jobModel.getOutputFormatsSet());
                 for (Byte outputFormat : outputFormats) {

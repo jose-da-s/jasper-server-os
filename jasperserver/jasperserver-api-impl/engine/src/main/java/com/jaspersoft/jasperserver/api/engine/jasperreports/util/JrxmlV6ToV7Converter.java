@@ -451,7 +451,7 @@ public final class JrxmlV6ToV7Converter {
         return serialize(doc);
     }
 
-    // ─── Root element ────────────────────────────────────────────
+    // --- Root element --------------------------------------------
 
     private static void convertRootElement(Element root) {
         String name = root.getAttribute("name");
@@ -522,7 +522,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── queryString → query ──────────────────────────────────────
+    // --- queryString → query --------------------------------------
 
     private static void convertQueryString(Document doc) {
         for (Element el : findElements(doc.getDocumentElement(), "queryString")) {
@@ -540,7 +540,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Style fontSize normalisation ────────────────────────────
+    // --- Style fontSize normalisation ----------------------------
     private static void normalizeFontSize(Element el) {
         if (!el.hasAttribute(ATTR_FONT_SIZE)) {
             return;
@@ -582,7 +582,7 @@ public final class JrxmlV6ToV7Converter {
         return child;
     }
 
-    // ─── parameterDescription → description ─────────────────────
+    // --- parameterDescription → description ---------------------
 
     private static void convertParameterDescriptions(Document doc) {
         for (Element el : findElements(doc.getDocumentElement(), "parameterDescription")) {
@@ -590,7 +590,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── fieldDescription → description ─────────────────────────
+    // --- fieldDescription → description -------------------------
 
     private static void convertFieldDescriptions(Document doc) {
         for (Element el : findElements(doc.getDocumentElement(), "fieldDescription")) {
@@ -598,7 +598,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── subreportParameter → parameter ──────────────────────────
+    // --- subreportParameter → parameter --------------------------
 
     private static void convertSubreportParameters(Document doc) {
         for (Element el : findElements(doc.getDocumentElement(), "subreportParameter")) {
@@ -610,7 +610,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── c:label → labelTextField, c:icon → iconTextField ────────
+    // --- c:label → labelTextField, c:icon → iconTextField --------
 
     private static void convertLabelAndIcon(Document doc) {
         for (Element label : findElementsNS(doc, "label")) {
@@ -662,7 +662,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Element flattening (workConvertElements) ────────────────
+    // --- Element flattening (workConvertElements) ----------------
 
     private static void convertElements(Document doc) {
         for (String tag : ELEMENT_KINDS) {
@@ -865,7 +865,7 @@ public final class JrxmlV6ToV7Converter {
         return idx != null ? idx : 50; // unknown elements between property and box
     }
 
-    // ─── Band unwrapping ─────────────────────────────────────────
+    // --- Band unwrapping -----------------------------------------
 
     private static void unwrapBands(Document doc) {
         for (String parentTag : BAND_PARENTS) {
@@ -894,7 +894,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Expression renaming ─────────────────────────────────────
+    // --- Expression renaming -------------------------------------
 
     private static void renameExpressions(Document doc) {
         for (String exprTag : EXPRESSION_RENAMES) {
@@ -906,7 +906,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Group boolean cleanup ───────────────────────────────────
+    // --- Group boolean cleanup -----------------------------------
 
     private static void convertGroups(Document doc) {
         for (Element group : findElements(doc.getDocumentElement(), TAG_GROUP)) {
@@ -914,7 +914,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Crosstab conversions ────────────────────────────────────
+    // --- Crosstab conversions ------------------------------------
 
     private static void convertCrosstab(Document doc) {
         // crosstabRowHeader → header, unwrap cellContents
@@ -1110,7 +1110,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Dataset conversions ─────────────────────────────────────
+    // --- Dataset conversions -------------------------------------
 
     private static void convertDataset(Document doc) {
         for (Element el : findElements(doc.getDocumentElement(), "subDataset")) {
@@ -1124,7 +1124,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Component conversions ───────────────────────────────────
+    // --- Component conversions -----------------------------------
 
 
     private static final String[] BARCODE4J_TAGS = {
@@ -1247,7 +1247,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Property cleanup ────────────────────────────────────────
+    // --- Property cleanup ----------------------------------------
 
     private static void cleanProperties(Document doc) {
         for (Element prop : findElements(doc.getDocumentElement(), "property")) {
@@ -1298,7 +1298,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Boolean attribute prefix removal (global) ───────────────
+    // --- Boolean attribute prefix removal (global) ---------------
 
     /** Recursively rename {@code isXxx} attributes to {@code xxx}. */
     private static void renameBooleanPrefixAttributes(Element element) {
@@ -1347,7 +1347,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Legacy alignment attribute renaming (global) ──────────
+    // --- Legacy alignment attribute renaming (global) ----------
 
     /** v6 attribute name → v7 attribute name mapping for alignment properties. */
     private static final Map<String, String> ALIGNMENT_RENAMES = new LinkedHashMap<>();
@@ -1399,7 +1399,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── General attribute renaming (global) ─────────────────────
+    // --- General attribute renaming (global) ---------------------
 
     /** Recursively rename v6 attributes (e.g. hyperlinkType → linkType) to v7. */
     private static void renameGeneralAttributes(Element element) {
@@ -1430,7 +1430,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── stretchType value remapping (global) ────────────────────
+    // --- stretchType value remapping (global) --------------------
 
     /** Recursively remap deprecated stretchType values (e.g. RelativeToBandHeight → ContainerHeight). */
     private static void remapStretchTypeValues(Element element) {
@@ -1450,7 +1450,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Empty text node cleanup ─────────────────────────────────
+    // --- Empty text node cleanup ---------------------------------
 
     private static void cleanEmptyTextNodes(Document doc) {
         String[] structuralElements = {
@@ -1485,7 +1485,7 @@ public final class JrxmlV6ToV7Converter {
         }
     }
 
-    // ─── Namespace stripping ─────────────────────────────────────
+    // --- Namespace stripping -------------------------------------
 
     /**
      * Recursively strip XML namespace URIs from all elements. JR 7's

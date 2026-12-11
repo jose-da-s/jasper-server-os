@@ -52,7 +52,7 @@ import static org.junit.Assert.*;
  */
 public class JrxmlV6ToV7ConverterTest {
 
-    // ─── hello_world_jasper6 tests ───────────────────────────────
+    // --- hello_world_jasper6 tests -------------------------------
 
     @Test
     public void testConvertHelloWorld_rootElementCleaned() throws Exception {
@@ -123,7 +123,7 @@ public class JrxmlV6ToV7ConverterTest {
         assertTrue("Expected <element kind='staticText'>", foundStaticText);
     }
 
-    // ─── complex_legacy_v6.jrtx tests ─────────────────────────────────
+    // --- complex_legacy_v6.jrtx tests ---------------------------------
 
     @Test
     public void testConvertComplexJrtx_styleFontSizeNormalized() throws Exception {
@@ -143,7 +143,7 @@ public class JrxmlV6ToV7ConverterTest {
         }
     }
 
-    // ─── complex_legacy_v6.jrxml tests ─────────────────────────────────
+    // --- complex_legacy_v6.jrxml tests ---------------------------------
 
     @Test
     public void testConvertComplex_styleFontSizeNormalized() throws Exception {
@@ -511,7 +511,7 @@ public class JrxmlV6ToV7ConverterTest {
         assertNotNull("Expected <series> child of <dataset>", series);
     }
 
-    // ─── Integration: CustomJRXmlLoader.load() ───────────────────
+    // --- Integration: CustomJRXmlLoader.load() -------------------
 
     @Test
     public void testCustomLoaderLoadHelloWorld() throws Exception {
@@ -649,7 +649,7 @@ public class JrxmlV6ToV7ConverterTest {
                 CustomJRXmlLoader.detectLegacyJRXML(data));
     }
 
-    // ─── jasper6_json tests ──────────────────────────────────────
+    // --- jasper6_json tests --------------------------------------
 
     @Test
     public void testConvertJsonMaster_rootElementCorrect() throws Exception {
@@ -761,7 +761,7 @@ public class JrxmlV6ToV7ConverterTest {
         }
     }
 
-    // ─── jasperserver_users_v6 tests ─────────────────────────────
+    // --- jasperserver_users_v6 tests -----------------------------
 
     @Test
     public void testConvertUsers_rootElementCorrect() throws Exception {
@@ -838,7 +838,7 @@ public class JrxmlV6ToV7ConverterTest {
         assertTrue("Should contain column header 'emailaddress'", texts.contains("emailaddress"));
     }
 
-    // ─── example_v6 tests ────────────────────────────────────────
+    // --- example_v6 tests ----------------------------------------
 
     @Test
     public void testConvertExample_languageForcedToJava() throws Exception {
@@ -985,7 +985,7 @@ public class JrxmlV6ToV7ConverterTest {
         assertTrue("Should contain footer", texts.contains("Test Footer"));
     }
 
-    // ─── subreportParameter conversion test ──────────────────────
+    // --- subreportParameter conversion test ----------------------
 
     @Test
     public void testConvertSubreportParameterRenamed() throws Exception {
@@ -1068,7 +1068,7 @@ public class JrxmlV6ToV7ConverterTest {
         assertNotNull(design);
     }
 
-    // ─── Helpers ─────────────────────────────────────────────────
+    // --- Helpers -------------------------------------------------
 
     private byte[] convertResource(String resourcePath) throws Exception {
         byte[] data = loadResource(resourcePath);

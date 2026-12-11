@@ -1544,7 +1544,7 @@
         <hibernate.validator.version>8.0.0.Final</hibernate.validator.version>
         <jasperreports.version>7.0.0.0</jasperreports.version>
         <jasperreports.ext.version>7.0.0.0</jasperreports.ext.version>
-        <jfreechart.version>1.5.4</jfreechart.version>
+        <jfreechart.version>1.5.6</jfreechart.version>
         <!-- there is no version 7 -->
 <!--        <jasperreports-custom-visualization.version>6.21.5</jasperreports-custom-visualization.version>-->
         <!-- JDK 17+ module opening arguments -->

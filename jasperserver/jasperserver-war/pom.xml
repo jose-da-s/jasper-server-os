@@ -413,7 +413,7 @@
             <artifactId>jasperserver-repository-hibernate</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-fonts</artifactId>
             <version>${jasperreports.ext.version}</version>
             <exclusions>
@@ -428,12 +428,12 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-chart-themes</artifactId>
             <version>${jasperreports.ext.version}</version>
             <exclusions>
                 <exclusion>
-                    <groupId>net.sf.jasperreports</groupId>
+                    <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                     <artifactId>jasperreports</artifactId>
                 </exclusion>
                 <exclusion>
@@ -447,12 +447,12 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-chart-customizers</artifactId>
             <version>${jasperreports.ext.version}</version>
             <exclusions>
                 <exclusion>
-                    <groupId>net.sf.jasperreports</groupId>
+                    <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                     <artifactId>jasperreports</artifactId>
                 </exclusion>
                 <exclusion>
@@ -466,7 +466,7 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-functions</artifactId>
             <version>${jasperreports.ext.version}</version>
             <exclusions>

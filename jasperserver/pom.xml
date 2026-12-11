@@ -1052,7 +1052,7 @@
                 <version>${jfreechart.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports</artifactId>
                 <version>${jasperreports.version}</version>
                 <exclusions>
@@ -1071,62 +1071,62 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-jdt</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-data-adapters</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-json</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-pdf</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-servlets</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-interactivity</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-excel-poi</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-javascript</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-jaxen</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-charts</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-barbecue</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
             <dependency>
-                <groupId>net.sf.jasperreports</groupId>
+                <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
                 <artifactId>jasperreports-barcode4j</artifactId>
                 <version>${jasperreports.version}</version>
             </dependency>
@@ -1258,7 +1258,7 @@
 <!--                        <artifactId>jackson-databind</artifactId>-->
 <!--                    </exclusion>-->
 <!--                    <exclusion>-->
-<!--                        <groupId>net.sf.jasperreports</groupId>-->
+<!--                        <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>-->
 <!--                        <artifactId>jasperreports</artifactId>-->
 <!--                    </exclusion>-->
 <!--                </exclusions>-->
@@ -1542,8 +1542,8 @@
         <teiid.version>9.1.1</teiid.version>
         <jakarta.validation-api.version>3.0.2</jakarta.validation-api.version>
         <hibernate.validator.version>8.0.0.Final</hibernate.validator.version>
-        <jasperreports.version>7.0.0</jasperreports.version>
-        <jasperreports.ext.version>7.0.0</jasperreports.ext.version>
+        <jasperreports.version>7.0.0.0</jasperreports.version>
+        <jasperreports.ext.version>7.0.0.0</jasperreports.ext.version>
         <jfreechart.version>1.5.4</jfreechart.version>
         <!-- there is no version 7 -->
 <!--        <jasperreports-custom-visualization.version>6.21.5</jasperreports-custom-visualization.version>-->

@@ -124,7 +124,7 @@
             <artifactId>jackson-annotations</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-data-adapters</artifactId>
         </dependency>
         <dependency>
@@ -136,7 +136,7 @@
             <artifactId>js-crypto</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports</artifactId>
             <exclusions>
                 <exclusion>

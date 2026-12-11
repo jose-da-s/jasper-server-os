@@ -435,15 +435,15 @@
             <artifactId>jasperserver-dto</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-servlets</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-interactivity</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-javascript</artifactId>
         </dependency>
         <!-- https://mvnrepository.com/artifact/com.sun.mail/all -->

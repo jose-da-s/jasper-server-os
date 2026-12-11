@@ -389,35 +389,35 @@
         </dependency>
 
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-charts</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-barbecue</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-barcode4j</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-pdf</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-json</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-excel-poi</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-data-adapters</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.sf.jasperreports</groupId>
+            <groupId>io.github.migueljrh.net.sf.jasperreports</groupId>
             <artifactId>jasperreports-jdt</artifactId>
         </dependency>
         <dependency>
